@@ -139,8 +139,8 @@ h1 {
   flex: auto;
   width: 100%;
 }
-.cover .writing small {
-  padding-right: 59px;
+article.story .writing small {
+  padding-right: 28px;
 }
 .shelf .writing small b {
   display: block;
@@ -150,54 +150,98 @@ h1 {
 .repo {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
-  white-space: nowrap;
+  justify-content: center;
+  color: var(--ink);
   font: 500 13px/1 var(--display);
-  letter-spacing: -0.01em;
 }
-.repo:hover,
-.repo:focus-visible {
-  text-decoration: underline;
-  text-decoration-color: var(--accent);
-  text-decoration-thickness: 2px;
+.repo:hover {
+  text-decoration: none;
+}
+.repo img {
+  width: 20px;
+  height: 20px;
 }
 .story .repo {
   position: absolute;
-  right: calc(var(--inset-x) - 6px);
-  bottom: calc(var(--inset-y) - 10px);
-  min-height: 34px;
-  padding-inline: 6px;
-  font-size: 12px;
+  right: calc(var(--inset-x) - 9px);
+  bottom: calc(var(--inset-y) - 3px);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
 }
-.shelf .story .repo {
-  bottom: calc(var(--inset-y) + clamp(13px, 1.03vw, 17.4px) - 6px);
+.cover .repo {
+  bottom: calc(var(--inset-y) - 11px);
 }
-@media (max-width: 360px) {
-  .story .repo span {
-    display: none;
-  }
-  .story .repo {
-    font-size: 11px;
-  }
+.story .repo span,
+.viewer-full .repo span {
+  display: none;
+}
+.story .repo:is(:hover, :focus-visible) {
+  background: #ff7545;
+}
+.details .toolbar:has(.repo) {
+  gap: 0;
 }
 .toolbar .repo {
   align-self: stretch;
   margin-left: auto;
-  padding-inline: 6px;
+  border-left: var(--line);
+  padding-inline: 20px;
+  gap: 8px;
+}
+.toolbar .repo img {
+  width: 17px;
+  height: 17px;
+}
+.toolbar .repo:is(:hover, :focus-visible) {
+  background: var(--tint);
 }
 .viewer-full .repo {
   position: absolute;
   top: 13px;
   right: 57px;
+  width: 34px;
   height: 34px;
-  padding-inline: 10px;
   background: #ffffffe0;
+}
+.viewer-full .repo:hover {
+  background: #efdc92;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .repo {
+    transition: background-color 180ms;
+  }
 }
 @media (max-width: 850px) {
   .viewer-full .repo {
     top: 8px;
     right: 47px;
+    width: 28px;
     height: 28px;
+  }
+  .toolbar .repo {
+    padding-inline: 12px;
+  }
+  .details .toolbar:has(.repo) small {
+    padding-right: 8px;
+    text-wrap: balance;
+  }
+}
+@media (max-width: 430px) {
+  .toolbar .repo span {
+    display: none;
+  }
+}
+@media (max-width: 365px) {
+  .shelf article.story .writing small {
+    padding-right: 0;
+  }
+  .shelf .story .repo {
+    bottom: 13px;
+  }
+  .shelf .story .repo img {
+    width: 17px;
+    height: 17px;
   }
 }
 .lead .instrument {
@@ -357,7 +401,7 @@ article.cover {
 .story:hover:not(:has(.repo:hover)) .writing i {
   transform: translate(2px, -2px);
 }
-.story:hover:not(:has(.repo:hover)) img {
+.story:hover:not(:has(.repo:hover)) .art img {
   scale: 1.055;
 }
 #boring {
