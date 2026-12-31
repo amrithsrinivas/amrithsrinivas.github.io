@@ -1,0 +1,147 @@
+/* Keep each model's footprint while its drawing resolves into a rendered surface. */
+.model-loading {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: grid;
+  grid-template-columns: 100%;
+  place-content: center;
+  justify-items: center;
+  align-content: center;
+  gap: 8px;
+  color: #12325b;
+  font:
+    11px/1.3 Plex,
+    monospace;
+}
+.model-loading svg {
+  width: min(280px, 62%);
+  overflow: visible;
+  grid-area: 1/1;
+}
+.model-loading span {
+  grid-area: 2/1;
+  background: var(--paper);
+  padding: 5px 10px;
+  clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 0 100%);
+}
+.model-loading .scan {
+  stroke: #f54d17;
+  animation: draft-scan 1.6s ease-in-out infinite alternate;
+}
+@keyframes draft-scan {
+  from {
+    clip-path: inset(0 90% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 90%);
+  }
+}
+.model-loading.failed .scan {
+  display: none;
+}
+.bench[aria-busy] {
+  background-color: #9bc6ef;
+  background-image:
+    linear-gradient(#fff4 1px, transparent 1px),
+    linear-gradient(90deg, #fff4 1px, transparent 1px),
+    radial-gradient(ellipse at 35% 40%, #c1eeff, transparent 68%),
+    linear-gradient(150deg, #8ebbf1, #5488d2);
+  background-size:
+    32px 32px,
+    32px 32px,
+    100% 100%,
+    100% 100%;
+}
+.gear-visual {
+  position: relative;
+}
+.bench[aria-busy] .action-hint,
+.car-pane[aria-busy] :is(.drag-label, .mini-code),
+[aria-busy] > canvas,
+.car-pane.flat-car canvas {
+  visibility: hidden;
+}
+.car-slot .model-loading {
+  font-size: 10px;
+  gap: 0;
+}
+.car-slot .model-loading svg {
+  width: min(70%, 174px);
+}
+.car-slot .model-loading span {
+  padding: 3px 7px;
+}
+.tools[inert],
+.motion-bar[inert] {
+  opacity: 0.5;
+}
+.viewer-placeholder {
+  background: #99bce6;
+}
+@media (prefers-reduced-motion: reduce) {
+  .model-loading .scan {
+    display: none;
+  }
+}
+
+/* A short note between the projects and the work history. */
+#about {
+  display: grid;
+  grid-template-columns: 1fr 2.2fr;
+  gap: var(--gutter);
+  margin-block: clamp(38px, 4vw, 66px);
+  border-block: var(--line);
+  padding-block: clamp(26px, 3vw, 54px);
+}
+#about h2 {
+  font: 500 clamp(24px, 2.2vw, 40px) / 1.1 var(--display);
+  letter-spacing: -0.05em;
+}
+#about h2::after {
+  content: "";
+  display: block;
+  width: 2em;
+  height: 4px;
+  margin-top: 0.65em;
+  background: linear-gradient(
+    90deg,
+    #009bb9 33.3%,
+    #ec2455 33.3% 66.66%,
+    #ffac00 66.66%
+  );
+}
+#about p {
+  font-size: clamp(19px, 1.85vw, 32px);
+  line-height: 1.33;
+  letter-spacing: -0.022em;
+  max-width: 61ch;
+  text-wrap: pretty;
+}
+#about p + p {
+  margin-top: 0.7em;
+}
+#about a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 0.065em;
+  text-underline-offset: 0.13em;
+  transition: background-color 180ms;
+}
+#about a:hover,
+#about a:focus-visible {
+  background: #ffdf7a;
+}
+#about + #boring {
+  margin-top: 0;
+}
+@media (max-width: 750px) {
+  #about {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  #about h2::after {
+    margin-top: 10px;
+  }
+}

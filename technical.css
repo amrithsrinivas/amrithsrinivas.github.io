@@ -31,14 +31,14 @@
   background: radial-gradient(#182e591e 0.85px, transparent 1px) 0 0/12px 12px;
   pointer-events: none;
 }
-.car-pane:not(.built)::after {
+.car-pane.flat-car::after {
   content: "";
   position: absolute;
   inset: 11% 7%;
   background: url(media/porsche-side.png) center/contain no-repeat;
   pointer-events: none;
 }
-.car-pane[data-model="corvette"]:not(.built)::after {
+.car-pane.flat-car[data-model="corvette"]::after {
   background-image: url(media/corvette-front.png);
 }
 .car-pane canvas {

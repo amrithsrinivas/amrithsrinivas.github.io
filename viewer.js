@@ -9,7 +9,7 @@
     '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10V3h7m4 0h7v7M3 14v7h7m4 0h7v-7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
   host.innerHTML = `<div class="bench" data-tint="${theme}">
  <canvas tabindex="0" aria-label="Three-dimensional Steps actuator. Drag or use arrow keys to rotate. Select a part to identify it."></canvas>
- <img class="flat-view" hidden draggable="false" src="media/actuator.png" alt="Exploded robot joint">
+ <img class="flat-view" hidden draggable="false" alt="Exploded robot joint">
  <div class="legend"><span class="flag">STEPS &nbsp; / &nbsp; 6∶1</span><span class="part-name" aria-live="polite"></span></div>
  <button class="expand" title="Expand 3D view" aria-label="Expand 3D view">${arrow}</button>
  <div class="action-hint">Drag to rotate · Tap a part</div>
@@ -41,8 +41,13 @@
   overlay.className = "viewer-full";
   overlay.setAttribute("aria-label", "Steps actuator viewer");
   document.body.append(overlay);
-  const pin = document.createComment("steps origin");
-  host.before(pin);
+  Presentation.wire(overlay);
+  const pin = document.createElement("div");
+  pin.className = "instrument viewer-placeholder";
+  const finish = Presentation.loading(area, "steps", "actuator");
+  const tools = label(".tools");
+  tools.inert = true;
+  canvas.inert = true;
   const callouts = [
     "The board has to fit behind the motor.",
     "The rear plate closes the motor housing.",
@@ -86,21 +91,36 @@
       flat.src = val === 1 ? "media/actuator.png" : "frames/" + Math.round(val * 107) + ".webp";
     dirty = true;
   }
-  function init() {
+  async function init() {
     if (initialized) return;
     initialized = true;
     try {
       if (!window.WebGL2RenderingContext) throw new Error("WebGL 2 unavailable");
+      await Presentation.models("steps");
       view = window.createSteps(canvas, feedback);
       view.paint(theme);
+      view.render(t, value, 0, turn, zoom);
+      canvas.inert = false;
+      Presentation.reveal(canvas);
+      finish();
     } catch (e) {
+      view = null;
       canvas.hidden = true;
+      flat.src = "media/actuator.png";
+      try {
+        await flat.decode();
+      } catch {
+        finish("Actuator preview unavailable");
+        return;
+      }
+      finish();
       flat.hidden = false;
       spin.hidden = zero.hidden = true;
       hint.textContent = "Drag to separate";
       host.classList.add("flat");
       console.info("Using pre-rendered Steps frames.", e.message);
     }
+    tools.inert = false;
     update(1);
     loop();
   }
@@ -255,9 +275,10 @@
   }
   expand.onclick = () => {
     if (overlay.open) {
-      overlay.close();
+      Presentation.close(overlay);
       return;
     }
+    host.replaceWith(pin);
     overlay.append(host);
     overlay.showModal();
     retitle(true);
@@ -268,7 +289,7 @@
     invalidate();
   };
   overlay.addEventListener("close", () => {
-    pin.after(host);
+    pin.replaceWith(host);
     retitle(false);
     document.body.classList.remove("large-open");
     zoom = 1;

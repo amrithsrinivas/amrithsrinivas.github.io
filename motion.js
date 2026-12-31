@@ -72,12 +72,14 @@
       surface.setAttribute("role", "img");
     }
     visual.append(surface);
-    if (!reducer) reducer = window.makeMechanism(surface);
+    const finish = Presentation.loading(visual, "gears", "gear train");
+    const controls = root.querySelector(".motion-bar");
+    controls.inert = true;
     let mode = false,
       angle = 0.46;
     function paint(dt) {
       angle = (angle + (tau * speed.value * dt) / 60) % (tau * 6);
-      reducer(angle, mode);
+      if (reducer) reducer(angle, mode);
     }
     const anim = driver(root, paint, 45);
     function info() {
@@ -101,6 +103,7 @@
           info();
           paint(0);
           onMode(mode);
+          Presentation.reveal(surface);
         }),
     );
     speed.oninput = () => {
@@ -114,7 +117,18 @@
       paint(0);
     };
     info();
-    anim.start();
+    Presentation.models()
+      .then(() => {
+        if (!root.isConnected) return;
+        if (!reducer) reducer = window.makeMechanism(surface);
+        anim.start();
+        finish();
+        controls.inert = false;
+        Presentation.reveal(surface);
+      })
+      .catch(() => {
+        if (root.isConnected) finish("Gear preview unavailable");
+      });
     return anim;
   }
   window.Exhibits = { gears };

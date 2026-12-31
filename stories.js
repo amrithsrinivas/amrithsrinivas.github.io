@@ -73,37 +73,44 @@
     views = [],
     generation = 0;
   window.carParts = {};
-  const loaded = {};
-  function ensure(id) {
-    if (!loaded[id])
-      loaded[id] = new Promise((ok, fail) => {
-        const script = document.createElement("script");
-        script.src = "media/" + id + ".js";
-        script.onload = ok;
-        script.onerror = fail;
-        document.head.append(script);
-      });
-    return loaded[id];
-  }
   async function loadCar(id) {
     const request = ++generation;
+    const changed = id !== carId || !pane.classList.contains("built");
     pane.dataset.model = id;
+    if (!changed && !pane.hasAttribute("aria-busy")) {
+      car.draw();
+      return true;
+    }
+    canvas.inert = true;
+    const name = id === "porsche" ? "Carrera RS" : "Corvette";
+    const finish = Presentation.loading(pane, "car", name);
     try {
       if (!window.WebGL2RenderingContext) throw new Error("WebGL 2 unavailable");
-      await ensure(id);
-      if (request !== generation) return;
+      await Presentation.models(id);
+      if (request !== generation) return false;
       if (!car) car = window.makeCar(canvas);
-      if (id !== carId || !pane.classList.contains("built")) car.load(id);
+      if (changed) car.load(id);
       carId = id;
       car.draw();
+      // car.draw queues its first painted frame.
+      await new Promise((resolve) => requestAnimationFrame(resolve));
+      if (request !== generation) return false;
       pane.classList.add("built");
       pane.classList.remove("flat-car");
+      pane.querySelector(".drag-label").textContent = "↔ Drag to rotate";
+      canvas.inert = false;
+      finish();
+      Presentation.reveal(canvas);
+      return true;
     } catch (err) {
+      if (request !== generation) return false;
       pane.classList.add("flat-car");
       pane.classList.remove("built");
-      pane.querySelector(".drag-label").textContent = "Static preview · WebGL 2 unavailable";
+      pane.querySelector(".drag-label").textContent = "Static preview";
       if ($("#draw-panel")) $("#draw-panel").hidden = true;
+      finish();
       console.info("Car preview", err.message);
+      return false;
     }
   }
   loadCar("porsche");
@@ -184,8 +191,8 @@
       car?.reset();
     };
     for (const el of [trace, reset, range]) el.disabled = true;
-    loadCar(id).then(() => {
-      if (car && current === "cars" && selected === i) {
+    loadCar(id).then((ready) => {
+      if (ready && current === "cars" && selected === i) {
         for (const el of [trace, reset, range]) el.disabled = false;
         restore();
       }
@@ -358,6 +365,7 @@
     if (current === "cars") {
       drawCar(selected);
       layoutCopy("cars");
+      Presentation.reveal(media.querySelector(".source"));
       return;
     }
     const [name, file, alt, classes] = views[selected];
@@ -398,41 +406,22 @@
   }
   const ids = { funds: "outbounder", cars: "sculta", markets: "chofer-5", rover: "rover", steps: "steps" };
   function closeStory() {
-    if (modal.classList.contains("leaving")) return;
-    if (current !== "funds" || matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      modal.close();
-      return;
-    }
-    modal.classList.add("leaving");
-    const exit = modal.getAnimations().find((a) => a.animationName === "transfer-close");
-    if (exit)
-      exit.finished.then(
-        () => modal.close(),
-        () => modal.close(),
-      );
-    else modal.close();
+    if (location.hash === "#" + ids[current])
+      history.replaceState(null, "", location.pathname + location.search);
+    Presentation.close(modal);
   }
+  Presentation.wire(modal, closeStory);
   function linkedStory() {
     const id = Object.keys(ids).find((k) => ids[k] === location.hash.slice(1));
-    if (id && !modal.open) open(id);
-    else if (!id && modal.open) closeStory();
+    // A second link may arrive while the prior dialog is fading out.
+    if (current) {
+      if (current !== id) closeStory();
+    } else if (id) open(id);
   }
   for (let b of document.querySelectorAll("[data-read]")) b.onclick = () => open(b.dataset.read);
   window.addEventListener("hashchange", linkedStory);
   if (location.hash) linkedStory();
   $("#dismiss").onclick = closeStory;
-  modal.addEventListener("cancel", (e) => {
-    if (current !== "funds") return;
-    e.preventDefault();
-    closeStory();
-  });
-  modal.addEventListener("click", (e) => {
-    if (e.target === modal) {
-      const r = modal.getBoundingClientRect();
-      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)
-        closeStory();
-    }
-  });
   modal.addEventListener("keydown", (e) => {
     if ((!views.length && current !== "funds") || e.target.matches("input,canvas")) return;
     if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
@@ -443,7 +432,6 @@
     }
   });
   modal.addEventListener("close", () => {
-    modal.classList.remove("leaving");
     cancelAnimationFrame(run);
     cancelAnimationFrame(drawing);
     run = 0;
@@ -451,15 +439,16 @@
     exhibit = null;
     if (current === "cars") {
       slot.append(pane);
-      car?.trace(-1);
-      car?.reset();
-      car?.draw();
+      if (car && pane.classList.contains("built")) {
+        car.trace(-1);
+        car.reset();
+        car.draw();
+      }
     }
-    if (location.hash === "#" + ids[current])
-      history.replaceState(null, "", location.pathname + location.search);
     current = "";
     media.replaceChildren();
     document.body.classList.remove("reading");
+    if (location.hash) linkedStory();
     dispatchEvent(new Event("redraw"));
   });
 })();
