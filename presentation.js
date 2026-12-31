@@ -27,7 +27,7 @@
   }
 
   function models(id) {
-    const files = [load("stage.js?v=fleet")];
+    const files = [load("stage.js?v=clearance")];
     if (id) files.push(load("media/" + id + ".js" + (id === "steps" ? "" : "?v=fleet")));
     return Promise.all(files);
   }
