@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Amrith</title>
     <link rel="icon" type="image/png" href="media/mark.png" />
-    <link rel="stylesheet" href="site.css" />
+    <link rel="stylesheet" href="site.css?v=repos" />
     <link rel="stylesheet" href="viewer.css" />
     <link rel="stylesheet" href="technical.css?v=loading" />
     <link rel="stylesheet" href="features.css?v=loading" />
@@ -31,31 +31,39 @@
         <section class="front">
           <div class="lead">
             <div class="instrument" data-tint="sky"></div>
-            <button class="story cover" data-read="steps">
-              <span class="writing">
-                <strong>Simulating a 6∶1 planetary actuator</strong>
-                <span>
-                  I modeled gear geometry, motor losses and heat flow in Rust. At 3 N·m and 180 rpm, the
-                  planetary design ran 24 °C cooler in simulation than a cycloidal reducer with the same
-                  ratio.
+            <article class="story cover">
+              <button data-read="steps">
+                <span class="writing">
+                  <strong>Simulating a 6∶1 planetary actuator</strong>
+                  <span>
+                    I modeled gear geometry, motor losses and heat flow in Rust. At 3 N·m and 180 rpm, the
+                    planetary design ran 24 °C cooler in simulation than a cycloidal reducer with the same
+                    ratio.
+                  </span>
+                  <small>Steps &nbsp;/&nbsp; Rust · Bevy · WebAssembly</small>
+                  <i>↗</i>
                 </span>
-                <small>Steps &nbsp;/&nbsp; Rust · Bevy · WebAssembly</small>
-                <i>↗</i>
-              </span>
-            </button>
+              </button>
+              <a class="repo" href="https://github.com/amrithsrinivas/steps" target="_blank" rel="noopener"
+                aria-label="View Steps on GitHub (opens in a new tab)">GitHub <span aria-hidden="true">↗</span></a>
+            </article>
           </div>
           <div class="shelf">
-            <button class="story rover-card" data-read="rover">
-              <span class="art rover"><img src="media/rover.svg" alt="" /></span>
-              <span class="writing">
-                <strong>What could an old phone run?</strong>
-                <span>
-                  The Rust daemon unpacks the project, runs the build and streams its output to the desktop.
+            <article class="story rover-card">
+              <button data-read="rover">
+                <span class="art rover"><img src="media/rover.svg" alt="" /></span>
+                <span class="writing">
+                  <strong>What could an old phone run?</strong>
+                  <span>
+                    The Rust daemon unpacks the project, runs the build and streams its output to the desktop.
+                  </span>
+                  <small><b>Rover</b> Rust · gRPC · Termux</small>
+                  <i>↗</i>
                 </span>
-                <small>Rover &nbsp;/&nbsp; Rust · gRPC · Termux</small>
-                <i>↗</i>
-              </span>
-            </button>
+              </button>
+              <a class="repo" href="https://github.com/amrithsrinivas/rover" target="_blank" rel="noopener"
+                aria-label="View Rover on GitHub (opens in a new tab)">GitHub <span aria-hidden="true">↗</span></a>
+            </article>
             <article class="story cars-card">
               <div class="car-slot">
                 <div class="car-pane">
@@ -74,207 +82,213 @@
                 <span class="writing">
                   <strong>What makes a curve look right?</strong>
                   <span>Sample a parametric surface and inspect the resulting mesh.</span>
-                  <small>Sculta Studio &nbsp;/&nbsp; Python · Sculta</small>
+                  <small><b>Sculta Studio</b> Python · Sculta</small>
                   <i>↗</i>
                 </span>
               </button>
+              <a class="repo" href="https://github.com/amrithsrinivas/sculta-studio" target="_blank" rel="noopener"
+                aria-label="View Sculta Studio on GitHub (opens in a new tab)">GitHub <span aria-hidden="true">↗</span></a>
             </article>
-            <button class="story markets-card" data-read="markets">
-              <span class="art markets mesh">
-                <svg class="wave" viewBox="0 0 340 158" aria-hidden="true">
-                  <g stroke="#19515d" stroke-opacity=".13">
-                    <path d="M20 9v140" />
-                    <path d="M45 9v140" />
-                    <path d="M70 9v140" />
-                    <path d="M95 9v140" />
-                    <path d="M120 9v140" />
-                    <path d="M145 9v140" />
-                    <path d="M170 9v140" />
-                    <path d="M195 9v140" />
-                    <path d="M220 9v140" />
-                    <path d="M245 9v140" />
-                    <path d="M270 9v140" />
-                    <path d="M295 9v140" />
-                    <path d="M320 9v140" />
-                    <path d="M8 16h324" />
-                    <path d="M8 41h324" />
-                    <path d="M8 66h324" />
-                    <path d="M8 91h324" />
-                    <path d="M8 116h324" />
-                    <path d="M8 141h324" />
-                  </g>
-                  <path
-                    fill="none"
-                    stroke="#124c46"
-                    stroke-width="1.55"
-                    d="M-8 94C46 104 81 62 116 69S184 144 212 54S297 135 350 49"
-                  />
-                  <path
-                    fill="none"
-                    stroke="#124c46"
-                    stroke-width="1.55"
-                    d="M-8 97C46 100 81 56 116 71S184 137 212 52.5S297 132 350 47"
-                  />
-                  <path
-                    fill="none"
-                    stroke="#124c46"
-                    stroke-width="1.55"
-                    d="M-8 100C46 96 81 50 116 73S184 130 212 51S297 129 350 45"
-                  />
-                  <path
-                    fill="none"
-                    stroke="#124c46"
-                    stroke-width="1.55"
-                    d="M-8 103C46 92 81 44 116 75S184 123 212 49.5S297 126 350 43"
-                  />
-                  <path
-                    fill="none"
-                    stroke="#124c46"
-                    stroke-width="1.55"
-                    d="M-8 106C46 88 81 38 116 77S184 116 212 48S297 123 350 41"
-                  />
-                  <path
-                    fill="none"
-                    stroke="#124c46"
-                    stroke-width="1.55"
-                    d="M-8 109C46 84 81 32 116 79S184 109 212 46.5S297 120 350 39"
-                  />
-                  <path
-                    fill="none"
-                    stroke="#124c46"
-                    stroke-width="1.55"
-                    d="M-8 112C46 80 81 26 116 81S184 102 212 45S297 117 350 37"
-                  />
-                  <path
-                    fill="none"
-                    stroke="#124c46"
-                    stroke-width="1.55"
-                    d="M-8 115C46 76 81 20 116 83S184 95 212 43.5S297 114 350 35"
-                  />
-                  <path
-                    fill="none"
-                    stroke="#124c46"
-                    stroke-width="1.55"
-                    d="M-8 118C46 72 81 14 116 85S184 88 212 42S297 111 350 33"
-                  />
-                  <path
-                    fill="none"
-                    stroke="#124c46"
-                    stroke-width="1.55"
-                    d="M-8 121C46 68 81 8 116 87S184 81 212 40.5S297 108 350 31"
-                  />
-                  <path
-                    fill="none"
-                    stroke="#124c46"
-                    stroke-width="1.55"
-                    d="M-8 124C46 64 81 2 116 89S184 74 212 39S297 105 350 29"
-                  />
-                  <path
-                    fill="none"
-                    stroke="#124c46"
-                    stroke-width="1.55"
-                    d="M-8 127C46 60 81 -4 116 91S184 67 212 37.5S297 102 350 27"
-                  />
-                  <path
-                    fill="none"
-                    stroke="#124c46"
-                    stroke-width="1.55"
-                    d="M-8 130C46 56 81 -10 116 93S184 60 212 36S297 99 350 25"
-                  />
-                  <path
-                    fill="none"
-                    stroke="#124c46"
-                    stroke-width="1.55"
-                    d="M-8 133C46 52 81 -16 116 95S184 53 212 34.5S297 96 350 23"
-                  />
-                  <path
-                    fill="none"
-                    stroke="#124c46"
-                    stroke-width="1.55"
-                    d="M-8 136C46 48 81 -22 116 97S184 46 212 33S297 93 350 21"
-                  />
-                  <path
-                    fill="none"
-                    stroke="#124c46"
-                    stroke-width="1.55"
-                    d="M-8 139C46 44 81 -28 116 99S184 39 212 31.5S297 90 350 19"
-                  />
-                  <path
-                    fill="none"
-                    stroke="#124c46"
-                    stroke-width="1.55"
-                    d="M-8 142C46 40 81 -34 116 101S184 32 212 30S297 87 350 17"
-                  />
-                  <path
-                    fill="none"
-                    stroke="#e85014"
-                    stroke-width="3"
-                    d="M-8 145C46 36 81 -40 116 103S184 25 212 28.5S297 84 350 15"
-                  />
-                  <g stroke="#124c46" stroke-dasharray="3 3">
-                    <path d="M44 150V39" />
-                    <circle
-                      cx="44"
-                      cy="39"
-                      r="5.1"
-                      stroke-dasharray="none"
-                      stroke-width="3"
-                      stroke="#ea5124"
-                      fill="#fffbd1"
+            <article class="story markets-card">
+              <button data-read="markets">
+                <span class="art markets mesh">
+                  <svg class="wave" viewBox="0 0 340 158" aria-hidden="true">
+                    <g stroke="#19515d" stroke-opacity=".13">
+                      <path d="M20 9v140" />
+                      <path d="M45 9v140" />
+                      <path d="M70 9v140" />
+                      <path d="M95 9v140" />
+                      <path d="M120 9v140" />
+                      <path d="M145 9v140" />
+                      <path d="M170 9v140" />
+                      <path d="M195 9v140" />
+                      <path d="M220 9v140" />
+                      <path d="M245 9v140" />
+                      <path d="M270 9v140" />
+                      <path d="M295 9v140" />
+                      <path d="M320 9v140" />
+                      <path d="M8 16h324" />
+                      <path d="M8 41h324" />
+                      <path d="M8 66h324" />
+                      <path d="M8 91h324" />
+                      <path d="M8 116h324" />
+                      <path d="M8 141h324" />
+                    </g>
+                    <path
+                      fill="none"
+                      stroke="#124c46"
+                      stroke-width="1.55"
+                      d="M-8 94C46 104 81 62 116 69S184 144 212 54S297 135 350 49"
                     />
-                    <path d="M95 150V58" />
-                    <circle
-                      cx="95"
-                      cy="58"
-                      r="5.1"
-                      stroke-dasharray="none"
-                      stroke-width="3"
-                      stroke="#ea5124"
-                      fill="#fffbd1"
+                    <path
+                      fill="none"
+                      stroke="#124c46"
+                      stroke-width="1.55"
+                      d="M-8 97C46 100 81 56 116 71S184 137 212 52.5S297 132 350 47"
                     />
-                    <path d="M153 150V111" />
-                    <circle
-                      cx="153"
-                      cy="111"
-                      r="5.1"
-                      stroke-dasharray="none"
-                      stroke-width="3"
-                      stroke="#ea5124"
-                      fill="#fffbd1"
+                    <path
+                      fill="none"
+                      stroke="#124c46"
+                      stroke-width="1.55"
+                      d="M-8 100C46 96 81 50 116 73S184 130 212 51S297 129 350 45"
                     />
-                    <path d="M212 150V29" />
-                    <circle
-                      cx="212"
-                      cy="29"
-                      r="5.1"
-                      stroke-dasharray="none"
-                      stroke-width="3"
-                      stroke="#ea5124"
-                      fill="#fffbd1"
+                    <path
+                      fill="none"
+                      stroke="#124c46"
+                      stroke-width="1.55"
+                      d="M-8 103C46 92 81 44 116 75S184 123 212 49.5S297 126 350 43"
                     />
-                    <path d="M275 150V65" />
-                    <circle
-                      cx="275"
-                      cy="65"
-                      r="5.1"
-                      stroke-dasharray="none"
-                      stroke-width="3"
-                      stroke="#ea5124"
-                      fill="#fffbd1"
+                    <path
+                      fill="none"
+                      stroke="#124c46"
+                      stroke-width="1.55"
+                      d="M-8 106C46 88 81 38 116 77S184 116 212 48S297 123 350 41"
                     />
-                  </g>
-                </svg>
-              </span>
-              <span class="writing">
-                <strong>When did the model know?</strong>
-                <span>
-                  I aligned order books, trades and price bars by arrival time to exclude late data from model
-                  inputs.
+                    <path
+                      fill="none"
+                      stroke="#124c46"
+                      stroke-width="1.55"
+                      d="M-8 109C46 84 81 32 116 79S184 109 212 46.5S297 120 350 39"
+                    />
+                    <path
+                      fill="none"
+                      stroke="#124c46"
+                      stroke-width="1.55"
+                      d="M-8 112C46 80 81 26 116 81S184 102 212 45S297 117 350 37"
+                    />
+                    <path
+                      fill="none"
+                      stroke="#124c46"
+                      stroke-width="1.55"
+                      d="M-8 115C46 76 81 20 116 83S184 95 212 43.5S297 114 350 35"
+                    />
+                    <path
+                      fill="none"
+                      stroke="#124c46"
+                      stroke-width="1.55"
+                      d="M-8 118C46 72 81 14 116 85S184 88 212 42S297 111 350 33"
+                    />
+                    <path
+                      fill="none"
+                      stroke="#124c46"
+                      stroke-width="1.55"
+                      d="M-8 121C46 68 81 8 116 87S184 81 212 40.5S297 108 350 31"
+                    />
+                    <path
+                      fill="none"
+                      stroke="#124c46"
+                      stroke-width="1.55"
+                      d="M-8 124C46 64 81 2 116 89S184 74 212 39S297 105 350 29"
+                    />
+                    <path
+                      fill="none"
+                      stroke="#124c46"
+                      stroke-width="1.55"
+                      d="M-8 127C46 60 81 -4 116 91S184 67 212 37.5S297 102 350 27"
+                    />
+                    <path
+                      fill="none"
+                      stroke="#124c46"
+                      stroke-width="1.55"
+                      d="M-8 130C46 56 81 -10 116 93S184 60 212 36S297 99 350 25"
+                    />
+                    <path
+                      fill="none"
+                      stroke="#124c46"
+                      stroke-width="1.55"
+                      d="M-8 133C46 52 81 -16 116 95S184 53 212 34.5S297 96 350 23"
+                    />
+                    <path
+                      fill="none"
+                      stroke="#124c46"
+                      stroke-width="1.55"
+                      d="M-8 136C46 48 81 -22 116 97S184 46 212 33S297 93 350 21"
+                    />
+                    <path
+                      fill="none"
+                      stroke="#124c46"
+                      stroke-width="1.55"
+                      d="M-8 139C46 44 81 -28 116 99S184 39 212 31.5S297 90 350 19"
+                    />
+                    <path
+                      fill="none"
+                      stroke="#124c46"
+                      stroke-width="1.55"
+                      d="M-8 142C46 40 81 -34 116 101S184 32 212 30S297 87 350 17"
+                    />
+                    <path
+                      fill="none"
+                      stroke="#e85014"
+                      stroke-width="3"
+                      d="M-8 145C46 36 81 -40 116 103S184 25 212 28.5S297 84 350 15"
+                    />
+                    <g stroke="#124c46" stroke-dasharray="3 3">
+                      <path d="M44 150V39" />
+                      <circle
+                        cx="44"
+                        cy="39"
+                        r="5.1"
+                        stroke-dasharray="none"
+                        stroke-width="3"
+                        stroke="#ea5124"
+                        fill="#fffbd1"
+                      />
+                      <path d="M95 150V58" />
+                      <circle
+                        cx="95"
+                        cy="58"
+                        r="5.1"
+                        stroke-dasharray="none"
+                        stroke-width="3"
+                        stroke="#ea5124"
+                        fill="#fffbd1"
+                      />
+                      <path d="M153 150V111" />
+                      <circle
+                        cx="153"
+                        cy="111"
+                        r="5.1"
+                        stroke-dasharray="none"
+                        stroke-width="3"
+                        stroke="#ea5124"
+                        fill="#fffbd1"
+                      />
+                      <path d="M212 150V29" />
+                      <circle
+                        cx="212"
+                        cy="29"
+                        r="5.1"
+                        stroke-dasharray="none"
+                        stroke-width="3"
+                        stroke="#ea5124"
+                        fill="#fffbd1"
+                      />
+                      <path d="M275 150V65" />
+                      <circle
+                        cx="275"
+                        cy="65"
+                        r="5.1"
+                        stroke-dasharray="none"
+                        stroke-width="3"
+                        stroke="#ea5124"
+                        fill="#fffbd1"
+                      />
+                    </g>
+                  </svg>
                 </span>
-                <small>Chofer-5 &nbsp;/&nbsp; Python · XGBoost</small>
-                <i>↗</i>
-              </span>
-            </button>
+                <span class="writing">
+                  <strong>When did the model know?</strong>
+                  <span>
+                    I aligned order books, trades and price bars by arrival time to exclude late data from model
+                    inputs.
+                  </span>
+                  <small><b>Chofer-5</b> Python · XGBoost</small>
+                  <i>↗</i>
+                </span>
+              </button>
+              <a class="repo" href="https://github.com/amrithsrinivas/chofer-5" target="_blank" rel="noopener"
+                aria-label="View Chofer-5 on GitHub (opens in a new tab)">GitHub <span aria-hidden="true">↗</span></a>
+            </article>
             <button class="story funds-card" data-read="funds">
               <span class="art funds"><canvas class="transfer-mini" aria-hidden="true"></canvas></span>
               <span class="writing">
@@ -283,7 +297,7 @@
                   I wrote Go clients for Stellar anchors to convert bank deposits into stablecoins and redeem
                   them for local payouts.
                 </span>
-                <small>Outbounder &nbsp;/&nbsp; Go · Anchor APIs</small>
+                <small><b>Outbounder</b> Go · Anchor APIs</small>
                 <i>↗</i>
               </span>
             </button>
@@ -426,7 +440,7 @@
     <dialog class="details" aria-labelledby="head">
       <div class="toolbar">
         <small id="tag"></small>
-        <button id="dismiss">Close ×</button>
+        <button id="dismiss" autofocus>Close ×</button>
       </div>
       <div id="frame"></div>
       <div id="select"></div>
@@ -436,9 +450,9 @@
       </div>
     </dialog>
     <script src="presentation.js"></script>
-    <script src="viewer.js?v=loading"></script>
+    <script src="viewer.js?v=repos"></script>
     <script src="motion.js?v=loading"></script>
     <script src="banknote.js"></script>
-    <script src="stories.js?v=loading"></script>
+    <script src="stories.js?v=repos"></script>
   </body>
 </html>

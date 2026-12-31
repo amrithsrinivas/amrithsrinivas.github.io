@@ -383,6 +383,8 @@
     modal.dataset.story = id;
     const [tag, title, copy, note, images] = article[id];
     $("#tag").textContent = tag;
+    const repo = $(`.story > [data-read="${id}"] + .repo`);
+    if (repo) $("#tag").after(repo.cloneNode(true));
     $("#head").textContent = title;
     $("#bodycopy").innerHTML =
       copy.map((p) => `<p>${p}</p>`).join("") + (note ? `<small>${note}</small>` : "");
@@ -446,6 +448,7 @@
       }
     }
     current = "";
+    modal.querySelector(".repo")?.remove();
     media.replaceChildren();
     document.body.classList.remove("reading");
     if (location.hash) linkedStory();

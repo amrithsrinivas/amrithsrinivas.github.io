@@ -128,6 +128,78 @@ h1 {
   flex-direction: column;
   min-width: 0;
 }
+.story {
+  position: relative;
+  --inset-x: clamp(12px, 1.2vw, 21px);
+  --inset-y: var(--inset-x);
+}
+.story > button {
+  display: flex;
+  flex-direction: column;
+  flex: auto;
+  width: 100%;
+}
+.cover .writing small {
+  padding-right: 59px;
+}
+.shelf .writing small b {
+  display: block;
+  margin-bottom: 3px;
+  line-height: 16px;
+}
+.repo {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  white-space: nowrap;
+  font: 500 13px/1 var(--display);
+  letter-spacing: -0.01em;
+}
+.repo:hover,
+.repo:focus-visible {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+}
+.story .repo {
+  position: absolute;
+  right: calc(var(--inset-x) - 6px);
+  bottom: calc(var(--inset-y) - 10px);
+  min-height: 34px;
+  padding-inline: 6px;
+  font-size: 12px;
+}
+.shelf .story .repo {
+  bottom: calc(var(--inset-y) + clamp(13px, 1.03vw, 17.4px) - 6px);
+}
+@media (max-width: 360px) {
+  .story .repo span {
+    display: none;
+  }
+  .story .repo {
+    font-size: 11px;
+  }
+}
+.toolbar .repo {
+  align-self: stretch;
+  margin-left: auto;
+  padding-inline: 6px;
+}
+.viewer-full .repo {
+  position: absolute;
+  top: 13px;
+  right: 57px;
+  height: 34px;
+  padding-inline: 10px;
+  background: #ffffffe0;
+}
+@media (max-width: 850px) {
+  .viewer-full .repo {
+    top: 8px;
+    right: 47px;
+    height: 28px;
+  }
+}
 .lead .instrument {
   width: 100%;
   aspect-ratio: 1.61;
@@ -144,7 +216,7 @@ h1 {
   flex-direction: column;
   align-items: flex-start;
   width: 100%;
-  padding: clamp(12px, 1.2vw, 21px);
+  padding: var(--inset-y) var(--inset-x);
 }
 .writing i {
   position: absolute;
@@ -172,8 +244,9 @@ h1 {
   font-size: clamp(9px, 0.71vw, 12px);
   width: 100%;
 }
-.cover .writing {
-  padding: 1.2em 1.4em;
+article.cover {
+  --inset-x: 25px;
+  --inset-y: 22px;
 }
 .cover .writing strong {
   font: 400 clamp(31px, 3.04vw, 56px) / 1.06 var(--serif);
@@ -276,15 +349,15 @@ h1 {
   height: 100%;
   position: absolute;
 }
-.story:hover .writing strong {
+.story:hover:not(:has(.repo:hover)) .writing strong {
   text-decoration: underline;
   text-decoration-thickness: 0.045em;
   text-underline-offset: 0.13em;
 }
-.story:hover .writing i {
+.story:hover:not(:has(.repo:hover)) .writing i {
   transform: translate(2px, -2px);
 }
-.story:hover img {
+.story:hover:not(:has(.repo:hover)) img {
   scale: 1.055;
 }
 #boring {
@@ -476,8 +549,9 @@ body.reading {
     aspect-ratio: 1.23;
     min-height: 260px;
   }
-  .cover .writing {
-    padding: 16px;
+  article.cover {
+    --inset-x: 16px;
+    --inset-y: 16px;
   }
   .cover .writing strong {
     font-size: clamp(28px, 6vw, 34px);
@@ -495,8 +569,8 @@ body.reading {
     font-size: 16px;
     margin: 2px 0 14px;
   }
-  .shelf .story .writing {
-    padding: 10px;
+  .shelf .story {
+    --inset-x: 10px;
   }
   .shelf .writing i {
     display: none;

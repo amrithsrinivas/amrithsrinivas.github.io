@@ -37,6 +37,7 @@
     note = label(".part-name"),
     hint = label(".action-hint"),
     expand = label(".expand");
+  const stepsRepo = document.querySelector(".cover .repo").cloneNode(true);
   const overlay = document.createElement("dialog");
   overlay.className = "viewer-full";
   overlay.setAttribute("aria-label", "Steps actuator viewer");
@@ -280,6 +281,7 @@
     }
     host.replaceWith(pin);
     overlay.append(host);
+    expand.after(stepsRepo);
     overlay.showModal();
     retitle(true);
     document.body.classList.add("large-open");
@@ -289,6 +291,7 @@
     invalidate();
   };
   overlay.addEventListener("close", () => {
+    stepsRepo.remove();
     pin.replaceWith(host);
     retitle(false);
     document.body.classList.remove("large-open");
