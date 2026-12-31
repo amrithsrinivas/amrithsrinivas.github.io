@@ -1,0 +1,612 @@
+/* Live geometry and source listing */
+.cars-card > button {
+  flex: 1;
+  display: flex;
+  width: 100%;
+}
+.cars-card .writing {
+  align-self: stretch;
+}
+.car-slot {
+  aspect-ratio: 1.58;
+  position: relative;
+  width: 100%;
+}
+.car-pane {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 86% 90% at 22% 11%, #ebfbff, transparent),
+    linear-gradient(152deg, #8bbbf6, #889ce2 48%, #e9bdeb);
+  overflow: hidden;
+  isolation: isolate;
+}
+.car-pane[data-model="corvette"] {
+  background: linear-gradient(135deg, #ffdfa7, #ffd9b8, #f5bb90);
+}
+.car-pane::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(#182e591e 0.85px, transparent 1px) 0 0/12px 12px;
+  pointer-events: none;
+}
+.car-pane:not(.built)::after {
+  content: "";
+  position: absolute;
+  inset: 11% 7%;
+  background: url(media/porsche-side.png) center/contain no-repeat;
+  pointer-events: none;
+}
+.car-pane[data-model="corvette"]:not(.built)::after {
+  background-image: url(media/corvette-front.png);
+}
+.car-pane canvas {
+  display: block;
+  position: absolute;
+  top: 13%;
+  height: 82%;
+  width: 100%;
+  cursor: grab;
+  touch-action: none;
+  filter: drop-shadow(1px 10px 6px #203f672d);
+  outline-offset: -3px;
+}
+.car-pane canvas:active {
+  cursor: grabbing;
+}
+.car-pane .mini-code,
+.drag-label {
+  position: absolute;
+  pointer-events: none;
+  left: 11px;
+  top: 9px;
+  color: #123056;
+  font:
+    11px/1.2 Plex,
+    monospace;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.mini-code span {
+  color: #812548;
+}
+.mini-code b {
+  font-weight: 400;
+}
+.drag-label {
+  inset: auto 11px 6px auto;
+  font-size: 10px;
+}
+.car-expand {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  z-index: 2;
+  background: #ffffffbc;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  font: 22px/1 Arial;
+}
+.car-expand:hover {
+  background: #fff;
+}
+.art.rover,
+.art.sketch {
+  background: #f7f6eb;
+}
+.art.funds {
+  background: #ffac77;
+}
+.shelf .funds-card .art img {
+  object-position: center;
+}
+.art.funds img {
+  object-fit: cover;
+}
+body:has(.details[open]) .car-slot {
+  background: #dddffd;
+}
+.details[open]:is([data-story="cars"], [data-story="funds"]) {
+  display: flex;
+  flex-direction: column;
+}
+.details:is([data-story="cars"], [data-story="funds"]) > * {
+  flex-shrink: 0;
+}
+.details:is([data-story="cars"], [data-story="funds"]) .toolbar {
+  order: -2;
+}
+.details:is([data-story="cars"], [data-story="funds"]) #select {
+  order: -1;
+}
+.details[data-story="cars"] {
+  width: min(1150px, 95vw);
+}
+.details #select button {
+  font-size: 14px;
+  min-height: 34px;
+  padding: 5px 13px;
+}
+.details #select button:hover {
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+.details .copy {
+  padding: 26px 32px 30px;
+}
+.details .copy h2 {
+  font: 400 clamp(29px, 3vw, 43px) / 1.06 var(--serif);
+  letter-spacing: -0.035em;
+  margin-bottom: 12px;
+}
+.details .copy p {
+  font-size: clamp(17px, 1.28vw, 19px);
+  margin-top: 10px;
+  max-width: 82ch;
+}
+.details[data-story="cars"] .copy p {
+  max-width: 98ch;
+}
+.details .copy small {
+  margin-top: 17px;
+  color: #514a45;
+}
+.details[data-story="cars"] #frame,
+.details[data-story="funds"] #frame,
+.details[data-story="markets"] #frame {
+  height: auto;
+}
+.studio-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1.34fr) minmax(350px, 1fr);
+}
+.car-area {
+  position: relative;
+  min-height: 320px;
+}
+.car-area .car-pane canvas {
+  inset: 0;
+  height: 100%;
+}
+.car-area .mini-code,
+.car-area .car-expand {
+  display: none;
+}
+.car-area .drag-label {
+  font-size: 12px;
+  bottom: 10px;
+}
+.source {
+  min-width: 0;
+  overflow: hidden;
+  background: #18233a;
+  color: #ebf4ff;
+  display: flex;
+  flex-direction: column;
+}
+.source small {
+  padding: 16px 17px 10px;
+  color: #cddef9;
+}
+.source pre {
+  flex: 1;
+  margin: 0;
+  overflow: auto;
+  padding: 14px 17px;
+  border-block: 1px solid #b3cad83d;
+}
+.source code {
+  font:
+    clamp(11px, 1vw, 13px) / 1.62 Plex,
+    monospace;
+  color: #e6ecf7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.source .num {
+  color: #fedd99;
+}
+.source .fun {
+  color: #90e6c8;
+}
+.source .key {
+  color: #f89c95;
+}
+#draw-panel:not([hidden]) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  padding: 13px 17px;
+  color: #d7e3f6;
+  font:
+    11px Plex,
+    monospace;
+}
+#draw-panel button,
+.time-tools button {
+  border: 1px solid currentColor;
+  font: 13px var(--display);
+  padding: 7px 10px;
+  text-align: center;
+}
+#draw-panel button:first-child,
+#draw-panel button:hover {
+  background: #f8efcb;
+  color: #1c2438;
+  border-color: #f8efcb;
+}
+#row-label {
+  margin-left: auto;
+}
+#draw-panel input {
+  width: 100%;
+  accent-color: #ffca71;
+  cursor: ew-resize;
+  margin: 0;
+}
+.details[data-story="rover"] #frame {
+  background: #f7f6eb;
+  height: auto;
+}
+#frame .art.sketch {
+  height: auto;
+  aspect-ratio: 1060/675;
+  max-height: 49dvh;
+}
+/* Remittance route */
+.position {
+  position: absolute;
+  bottom: 0;
+  left: 15%;
+  width: 0;
+  height: 0;
+  transform: translateX(-50%);
+  border-inline: 15px solid transparent;
+  border-bottom: 15px solid #20233f;
+  transition: left 0.38s ease-in-out;
+}
+/* Publication offsets, transport delays and the replay clock */
+.timing {
+  background: linear-gradient(120deg, #f6f6bb, #b7efd0 55%, #aff0f1);
+  color: #163b36;
+  padding: 26px 32px 20px;
+  position: relative;
+  isolation: isolate;
+}
+.timing::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("media/feeds.svg") 80% center/cover;
+  opacity: 0.065;
+}
+.chart-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding-bottom: 13px;
+  border-bottom: 1px solid #204d40;
+}
+.chart-top b {
+  font: 500 17px var(--display);
+}
+.clock {
+  font:
+    500 26px Plex,
+    monospace;
+  letter-spacing: -0.045em;
+}
+.feed {
+  display: grid;
+  grid-template-columns: 126px minmax(0, 1fr) 82px;
+  gap: 1em;
+  align-items: center;
+  font:
+    12px Plex,
+    monospace;
+}
+.feed > span:last-child {
+  text-align: right;
+}
+.keys,
+.ruler {
+  font-size: 11px;
+  line-height: 1.15;
+  padding: 10px 0;
+  color: #25564a;
+}
+.ruler > div {
+  display: flex;
+  justify-content: space-between;
+}
+.lane {
+  position: relative;
+  height: 40px;
+  background: linear-gradient(90deg, #12433c25 1px, transparent 1px) 0 0/10% 100%;
+  border-right: 1px solid #12433c25;
+}
+.lane:after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #da4920;
+  left: var(--clock);
+  z-index: 1;
+}
+.lane:before {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 1px;
+  background: #11493d40;
+}
+.lane i,
+.lane em {
+  position: absolute;
+  top: calc(50% - 2px);
+  height: 4px;
+  left: var(--from);
+  width: var(--wait);
+}
+.lane i {
+  border-block: 1px dashed #1a433c9e;
+}
+.lane em {
+  background: #104d40;
+}
+.lane i:before,
+.lane i:after {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border: 2px solid #14493f;
+  background: #f4f6dc;
+  left: -6px;
+  top: -6px;
+  z-index: 2;
+}
+.lane i:after {
+  left: auto;
+  right: -6px;
+  border-radius: 50%;
+}
+.arrived .lane i:after,
+.row[data-state="arrived"] .lane i:after {
+  background: #21493e;
+}
+.row[data-state="future"] .lane i {
+  opacity: 0.35;
+}
+.row[data-state="waiting"] .lane i:after {
+  border-color: #e1471c;
+}
+.row[data-state="waiting"] .lane em {
+  background: #e1471c;
+}
+.time-tools {
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  margin-top: 5px;
+}
+.time-tools input {
+  flex: 1;
+  min-width: 0;
+  accent-color: #113c35;
+  cursor: ew-resize;
+}
+.time-tools button:first-child {
+  background: #173d35;
+  color: #ffffed;
+  min-width: 66px;
+  border-color: #173d35;
+}
+.time-tools button:hover {
+  background: #fff6b8;
+  color: #173d35;
+}
+.when {
+  font: 15px/1.3 var(--display);
+  margin-top: 16px;
+}
+@media (max-width: 1100px) {
+  .car-pane .mini-code {
+    font-size: 9px;
+  }
+  .index .shelf .funds-card .art img {
+    object-fit: contain;
+  }
+  .car-expand {
+    width: 22px;
+    height: 22px;
+    font-size: 18px;
+  }
+}
+@media (max-width: 880px) {
+  .studio-pair {
+    grid-template-columns: 1fr;
+  }
+  .car-area {
+    min-height: 0;
+    aspect-ratio: 2.1;
+  }
+  .source small {
+    padding-block: 9px;
+  }
+  .source pre {
+    padding-block: 9px;
+  }
+  .source code {
+    font-size: 12px;
+  }
+  .source #draw-panel {
+    padding: 11px 16px;
+  }
+  .index .shelf .funds-card .art {
+    height: auto;
+    aspect-ratio: 2.2;
+  }
+}
+@media (max-width: 700px) {
+  .car-slot .mini-code {
+    top: 5px;
+    left: 6px;
+    font-size: 7.3px;
+  }
+  .drag-label {
+    font-size: 8px;
+    bottom: 3px;
+  }
+  .car-expand {
+    top: 5px;
+    right: 4px;
+  }
+  .details .copy,
+  .timing {
+    padding: 17px;
+  }
+  .details #select {
+    gap: 3px;
+    flex-wrap: wrap;
+  }
+  .details #select button {
+    padding: 6px 7px;
+    font-size: 12px;
+  }
+  .details .copy p {
+    font-size: 16px;
+  }
+  .details .copy h2 {
+    font-size: 28px;
+  }
+  .car-area {
+    aspect-ratio: 1.7;
+  }
+  .source code {
+    font-size: 10px;
+  }
+  .source pre {
+    padding: 8px 10px;
+  }
+  .source small {
+    font-size: 10px;
+  }
+  .feed {
+    grid-template-columns: 82px minmax(0, 1fr) 55px;
+    gap: 6px;
+    font-size: 10px;
+  }
+  .keys,
+  .ruler {
+    font-size: 9px;
+  }
+  .lane {
+    height: 37px;
+  }
+  .lane i:before,
+  .lane i:after {
+    height: 6px;
+    width: 6px;
+    left: -4px;
+    top: -4px;
+  }
+  .lane i:after {
+    left: auto;
+    right: -4px;
+  }
+  .time-tools {
+    gap: 7px;
+  }
+  .time-tools button {
+    font-size: 12px;
+  }
+  .clock {
+    font-size: 16px;
+  }
+  .chart-top b {
+    font-size: 13px;
+  }
+  .index .shelf .story.funds-card .art,
+  .index .shelf .story.markets-card .art {
+    height: auto;
+    aspect-ratio: 2.05;
+  }
+  .source #draw-panel {
+    padding: 10px;
+    gap: 6px;
+  }
+  #draw-panel button {
+    font-size: 12px;
+    padding: 6px;
+  }
+  .details .toolbar small {
+    font-size: 9px;
+  }
+}
+.shelf .story .writing strong {
+  margin-right: 17px;
+}
+.shelf .story .writing i {
+  font-size: 18px;
+}
+.timing::before {
+  display: none;
+}
+.signal {
+  margin-top: 13px;
+}
+.trace-line {
+  height: 66px;
+  position: relative;
+}
+.trace-line .wave {
+  inset: 0;
+}
+.trace-line > .wave {
+  opacity: 0.21;
+}
+.trace-line span {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 calc(100% - var(--clock)) 0 0);
+}
+.trace-line::after {
+  content: "";
+  position: absolute;
+  background: #e1471c;
+  left: var(--clock);
+  width: 2px;
+  inset-block: 0;
+}
+.trace-line::before {
+  content: "";
+  position: absolute;
+  height: 100%;
+  left: 82.7%;
+  border-left: 1px dashed #164d3a;
+}
+body.reading .details {
+  overscroll-behavior: contain;
+}
+@media (max-width: 700px) {
+  .signal {
+    margin-top: 9px;
+  }
+  .trace-line {
+    height: 52px;
+  }
+  .shelf .story .writing strong {
+    margin-right: 0;
+  }
+  .car-pane .mini-code {
+    letter-spacing: -0.035em;
+  }
+}

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="675" viewBox="0 0 1060 675">
+<title>Rover deploys an app from the desktop to an Android phone over gRPC</title>
+<desc>The phone builds the source and runs the process in Termux. A stream of build logs returns to the desktop.</desc>
+<defs>
+ <pattern id="fine" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0 H0 V22" stroke="#5a9ecb" opacity=".32" stroke-width="1" fill="none"/></pattern>
+ <pattern id="grid" width="110" height="110" patternUnits="userSpaceOnUse"><rect width="110" height="110" fill="url(#fine)"/><path d="M110 0 H0 V110" fill="none" stroke="#5a9ecb" opacity=".3" stroke-width="1.45"/></pattern>
+ <pattern id="shade" width="6" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(29)"><path d="M1 0 V5" stroke="#203f8c" opacity=".8" stroke-width="1.7"/></pattern>
+ <filter id="pen" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".023 .074" numOctaves="3" result="ink" seed="4"/><feDisplacementMap in="SourceGraphic" in2="ink" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+ <style>text{font:31px 'Bradley Hand','Segoe Print',cursive;fill:#163574;stroke:none}.type{font:18px Menlo,monospace;letter-spacing:1.2px}.mark{fill:#c4351c}</style>
+</defs>
+<rect width="1060" height="675" fill="#f7f6eb"/><rect width="1060" height="675" fill="url(#grid)"/>
+<g stroke="#163979" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#pen)">
+ <g transform="translate(20 4) rotate(-4 250 350)">
+ <path stroke-width="1.2" opacity=".6" d="M31 460L436 401M43 174L492 225M174 559L411 505M111 135L80 502M372 509L429 144M326 540L395 170"/>
+ <path fill="url(#shade)" d="M57 428L94 190Q95 180 107 183L122 190L95 410L405 375L451 452L448 463L156 536L58 441Z"/>
+ <path fill="#f7f6eb" d="M63 421L104 196Q106 184 117 186L400 215Q411 216 409 229L369 395L450 452L157 523Z"/>
+ <path d="M66 422L368 394M83 405L119 203L393 230L358 375Z M124 220L387 245M212 493L292 477L272 464L192 478Z"/>
+ <path stroke-width="2.2" d="M105 427L357 401L402 438L160 473Z M123 441L368 411M135 453L384 422M147 462L392 431M129 426L175 467M150 424L195 463M174 421L216 461M197 418L238 458M221 416L261 454M243 413L282 452M265 410L304 449M289 409L325 446M311 406L350 443M334 403L372 439"/>
+ <path d="M131 258L142 266L128 276 M151 278L173 278M132 306L199 307M118 342L213 341M119 351L189 349M121 365L235 359"/>
+ <path stroke-width="1.7" d="M112 297L350 299M254 233L246 288M299 233L290 289M240 258L331 263"/>
+ <rect x="272" y="321" width="63" height="26" rx="7" fill="#d7e9df" transform="skewX(-3)"/>
+ <circle cx="271" cy="334" r="3" fill="#123879"/><path d="M284 334L307 334"/>
+ </g>
+ <g transform="rotate(9 808 335)">
+ <path fill="url(#shade)" d="M690 193L714 168L908 182Q930 183 929 208L924 510Q922 539 900 541L713 518Q687 517 688 493Z"/>
+ <path fill="#f7f6eb" d="M682 206Q682 182 704 183L886 192Q905 193 906 215L902 508Q901 532 880 530L701 512Q680 509 681 488Z"/>
+ <path d="M694 235L892 246L888 479L693 463Z M771 214L813 216M752 490L821 496M912 261L912 304M911 323L910 341"/>
+ <circle cx="837" cy="218" r="4"/>
+ <path stroke="#e5522c" stroke-width="14" opacity=".3" d="M725 337L849 342 M730 353L810 354"/>
+ <text x="719" y="291" class="type" transform="rotate(4 719 291)">roverd</text>
+ <text x="715" y="351" class="type" transform="rotate(4 715 351)">$ build</text>
+ <path d="M724 369L730 377L747 361M759 375L823 381M721 393L731 399L719 408M750 408L771 410" stroke-width="3"/>
+ <path d="M889 173Q870 135 850 133L784 127" stroke-width="2"/>
+ </g>
+ <text x="135" y="124" transform="rotate(-5 135 124)">desktop client</text>
+ <path d="M236 128Q246 158 253 178M241 170L253 179L257 165"/>
+ <path d="M422 242Q546 125 669 234M637 230L669 234L659 209" stroke="#c4351c" stroke-width="4"/>
+ <text class="mark" x="455" y="157" transform="rotate(-3 455 157)">send source</text>
+ <g transform="translate(502 282) rotate(-8)" stroke-width="2.8"><path d="M0 0L46 -20L90 -6L88 42L44 63L0 45Z M0 0L43 15L90 -6M43 15L44 63 M18 -9L63 6L63 22L72 17L73 1L28 -14" fill="#f8f6e8"/><path d="M6 27L36 37L36 54L6 42Z" fill="url(#shade)"/></g>
+ <text class="type" x="492" y="372">gRPC</text>
+ <path d="M645 420Q565 501 449 426" stroke-dasharray="10 8" stroke-width="3.7"/>
+ <path d="M460 453L446 423L478 427"/>
+ <text x="474" y="500" transform="rotate(4 474 500)">logs back</text>
+ <text x="668" y="107" transform="rotate(-4 668 107)">Android + Termux</text>
+ <text x="660" y="587" class="mark" transform="rotate(-3 660 587)">the phone runs it!</text>
+ <path d="M663 600Q752 587 910 584M770 548L786 523M787 538L787 521L771 526" stroke="#c4351c"/>
+</g>
+<path d="M36 38h22m-11-11v22M997 38h22m-11-11v22M997 635h22m-11-11v22" stroke="#163979" stroke-width="1.6"/>
+<text class="type" x="47" y="641">ROVER   /   01     DEPLOYMENT</text></svg>
