@@ -199,15 +199,13 @@ h1 {
   text-wrap: pretty;
   letter-spacing: 0;
 }
-.details #frame:has(.reducer),
-.details #frame:has(.bank-flow) {
+.details #frame:has(.reducer) {
   height: auto;
   overflow: visible;
 }
 .reduction,
 .shaft small,
-.motion-bar label,
-.transfer-caption small {
+.motion-bar label {
   font:
     11px/1.35 Plex,
     monospace;
@@ -358,34 +356,6 @@ h1 {
   background: currentColor;
   clip-path: polygon(0 0, 100% 50%, 0 100%);
 }
-.details[data-story="funds"] .motion-bar {
-  border-bottom: var(--line);
-}
-.bank-flow > canvas {
-  width: 100%;
-  height: clamp(190px, 27vh, 315px);
-  display: block;
-}
-/* Overlap the captions so the longest one sets the height on every device. */
-.transfer-captions {
-  display: grid;
-  overflow: hidden;
-  background: #ffead5;
-}
-.transfer-caption {
-  grid-area: 1 / 1;
-  display: grid;
-  grid-template-columns: 30% 1fr;
-  padding: 20px var(--inset);
-  gap: 25px;
-  align-items: start;
-  min-height: 146px;
-}
-.transfer-caption[aria-hidden="true"] {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
 @media (prefers-reduced-motion: no-preference) {
   .details[data-story="funds"][open] {
     animation: transfer-open 320ms cubic-bezier(0.18, 0.82, 0.24, 1);
@@ -399,24 +369,10 @@ h1 {
   .details[data-story="funds"][open].leaving::backdrop {
     animation: transfer-shade 160ms ease-in reverse both;
   }
-  .details[data-story="funds"] #select button,
-  .details[data-story="funds"] .motion-bar button,
   .details[data-story="funds"] #dismiss {
     transition:
       color 180ms,
       background-color 200ms;
-  }
-  .transfer-caption {
-    transition:
-      opacity 230ms 125ms ease-out,
-      transform 340ms 100ms cubic-bezier(0.22, 0.78, 0.24, 1);
-  }
-  .transfer-caption[aria-hidden="true"] {
-    transform: translateY(7px);
-    transition:
-      opacity 125ms ease-in,
-      transform 135ms ease-in,
-      visibility 0s 135ms;
   }
 }
 @keyframes transfer-open {
@@ -438,22 +394,6 @@ h1 {
   to {
     opacity: 1;
   }
-}
-.transfer-caption small {
-  color: #8c3226;
-}
-.transfer-caption h3 {
-  font: 500 clamp(23px, 1.85vw, 28px) / 1.04 var(--display);
-  letter-spacing: -0.04em;
-  margin: 8px 0 0;
-  text-wrap: balance;
-}
-.transfer-caption p {
-  border-left: 1px solid #72351b62;
-  padding-left: 25px;
-  font-size: clamp(16px, 1.25vw, 19px);
-  line-height: 1.36;
-  text-wrap: pretty;
 }
 .details[data-story="markets"] .timing {
   padding-inline: var(--inset);
@@ -483,9 +423,6 @@ h1 {
   }
   .shaft b {
     font-size: 39px;
-  }
-  .transfer-caption {
-    gap: 17px;
   }
 }
 @media (max-width: 720px) {
@@ -598,37 +535,12 @@ h1 {
   .motion-bar label {
     font-size: 10px;
   }
-  .bank-flow > canvas {
-    height: auto;
-    aspect-ratio: 2;
-  }
-  .transfer-caption {
-    display: block;
-    padding-block: 16px;
-    min-height: 246px;
-  }
-  .transfer-caption h3 {
-    font-size: 22px;
-    margin-top: 4px;
-  }
-  .transfer-caption p {
-    border: 0;
-    padding: 0;
-    margin: 9px 0 0;
-    font-size: 16px;
-  }
 }
 @media (max-width: 425px) {
-  .details[data-story="funds"] #select button {
-    font-size: 11px;
-  }
   .details .toolbar small {
     font-size: 9px;
   }
   .shaft small {
     font-size: 9px;
-  }
-  .bank-flow > canvas {
-    aspect-ratio: 2.2;
   }
 }

@@ -60,38 +60,6 @@
       [],
     ],
   };
-  const route = [
-    [
-      "Pay-in",
-      "01 · Offchain",
-      "Funding the transfer in dollars",
-      "The sender initiates a bank transfer. My BlindPay client requests a quote and creates a pay-in linked to the receiving wallet. The webhook handler verifies the signature and receiver ID before updating the transaction record.",
-    ],
-    [
-      "Anchor APIs",
-      "02 · Offchain → onchain",
-      "Anchor discovery and authentication",
-      "My Go client reads stellar.toml using SEP-1 and initializes the endpoints the anchor supports. SEP-10 exchanges a signed challenge for a session token. SEP-12 handles identity information. The SEP-38 client requests prices and quotes.",
-    ],
-    [
-      "Settlement",
-      "03 · Onchain",
-      "Stablecoin transfer on Stellar",
-      "For a dollar stablecoin going to a euro stablecoin, the backend asks Horizon for a strict-send path. It fixes the amount sent and sets the minimum destination amount to 99% of the quoted output. Same-asset transfers use a standard payment.",
-    ],
-    [
-      "Withdrawal",
-      "04 · Onchain → offchain",
-      "Redeeming through the receiving anchor",
-      "I wrote the withdrawal handler to select a protocol using the anchor’s capabilities and the customer’s verification status. For a verified customer, SEP-6 can return a destination account and memo. SEP-24 returns a URL for the anchor’s hosted withdrawal form.",
-    ],
-    [
-      "Family",
-      "05 · Offchain",
-      "Bank payout and reconciliation",
-      "His family receives euros through the local banking system. The backend polls the anchor for withdrawal status. Separately, a Stellar payment listener matches the onchain memo to the payout record and stores the delivered asset amount. The two updates describe different parts of the transfer.",
-    ],
-  ];
   // The preview and detail view share one WebGL context and one camera.
   const slot = $(".car-slot"),
     pane = $(".car-pane"),
@@ -387,10 +355,6 @@
     selected = (n + views.length) % views.length;
     cancelAnimationFrame(drawing);
     active(selected);
-    if (current === "funds") {
-      exhibit.jump(selected);
-      return;
-    }
     if (current === "cars") {
       drawCar(selected);
       layoutCopy("cars");
@@ -414,7 +378,7 @@
     $("#head").textContent = title;
     $("#bodycopy").innerHTML =
       copy.map((p) => `<p>${p}</p>`).join("") + (note ? `<small>${note}</small>` : "");
-    views = id === "funds" ? route : images;
+    views = images;
     select.replaceChildren(
       ...(views.length > 1 ? views : []).map(([t], i) => {
         const b = document.createElement("button");
@@ -426,7 +390,7 @@
     document.body.classList.add("reading");
     modal.showModal();
     if (id !== "cars") layoutCopy(id);
-    if (id === "funds") exhibit = Exhibits.transfer(media, route, active);
+    if (id === "funds") exhibit = Exhibits.transfer(media);
     else if (id === "steps") exhibit = Exhibits.gears(media, explainSteps);
     else if (id === "markets") timing();
     else switchTo(id === "cars" && carId === "corvette" ? 1 : 0);
@@ -470,10 +434,12 @@
     }
   });
   modal.addEventListener("keydown", (e) => {
-    if (!views.length || e.target.matches("input,canvas")) return;
+    if ((!views.length && current !== "funds") || e.target.matches("input,canvas")) return;
     if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
       e.preventDefault();
-      switchTo(selected + (e.key === "ArrowRight" ? 1 : -1));
+      const direction = e.key === "ArrowRight" ? 1 : -1;
+      if (current === "funds") exhibit.step(direction);
+      else switchTo(selected + direction);
     }
   });
   modal.addEventListener("close", () => {

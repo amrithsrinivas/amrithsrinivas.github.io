@@ -1,0 +1,214 @@
+#ink-transfer {
+  --sheet: #fffaf2;
+  --type: #211f1b;
+  --pen: #114c52;
+  --rust: #9f351c;
+  --trim: 1px solid var(--type);
+  background: var(--sheet);
+  color: var(--type);
+  font:
+    16px Georgia,
+    serif;
+  container-type: inline-size;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: left;
+  isolation: isolate;
+}
+#ink-transfer * {
+  box-sizing: border-box;
+}
+#ink-transfer .ob-note {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1000/420;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #fbefc4;
+  overflow: hidden;
+}
+#ink-transfer canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+#ink-transfer button {
+  background: transparent;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  font:
+    500 clamp(12px, 1.78cqw, 15px) / 1.05 "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  min-width: 0;
+  letter-spacing: -0.018em;
+  text-align: center;
+  touch-action: manipulation;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+#ink-transfer .ob-stages {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border-block: var(--trim);
+}
+#ink-transfer .ob-stages button {
+  min-height: 40px;
+  padding: 5px 1px;
+}
+#ink-transfer .ob-stages button + button {
+  border-left: var(--trim);
+}
+#ink-transfer .ob-stages button[aria-pressed="true"] {
+  background: var(--type);
+  color: var(--sheet);
+}
+#ink-transfer .ob-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 51px;
+  padding: 5px 17px;
+  border-bottom: var(--trim);
+}
+#ink-transfer .ob-bar button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 33px;
+  justify-content: center;
+}
+#ink-transfer .ob-bar .ob-play {
+  width: 80px;
+  background: var(--type);
+  color: var(--sheet);
+}
+#ink-transfer .ob-bar input {
+  width: 0;
+  flex: 1;
+  min-width: 24px;
+  height: 30px;
+  accent-color: var(--rust);
+  margin: 0;
+  display: block;
+}
+#ink-transfer .ob-caption {
+  display: grid;
+  overflow: hidden;
+  background: linear-gradient(105deg, #faf5df, #ffedd8);
+}
+#ink-transfer .ob-line {
+  grid-area: 1/1;
+  display: grid;
+  grid-template-columns: 32% 1fr;
+  gap: 18px;
+  align-items: center;
+  padding: 19px clamp(17px, 3cqw, 32px);
+  min-height: 122px;
+  transition:
+    opacity 0.23s 0.13s ease,
+    transform 0.32s 0.09s ease-out;
+}
+#ink-transfer .ob-line[aria-hidden="true"] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(4px);
+  transition:
+    opacity 0.12s,
+    visibility 0s 0.12s,
+    transform 0.12s;
+}
+#ink-transfer .ob-line small {
+  display: block;
+  font:
+    500 clamp(10px, 1.55cqw, 12px) / 1.28 Menlo,
+    Consolas,
+    monospace;
+  color: var(--rust);
+  letter-spacing: 0.052em;
+  text-transform: uppercase;
+}
+#ink-transfer h3 {
+  margin: 7px 0 0;
+  font:
+    500 clamp(20px, 3.22cqw, 29px) / 1.04 "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.044em;
+  text-wrap: balance;
+  color: inherit;
+}
+#ink-transfer p {
+  margin: 0;
+  padding-left: 19px;
+  border-left: 1px solid #653a2752;
+  font:
+    400 clamp(16px, 2.28cqw, 20px) / 1.36 Georgia,
+    "Times New Roman",
+    serif;
+  letter-spacing: -0.012em;
+  text-wrap: pretty;
+  color: inherit;
+}
+@media (hover: hover) {
+  #ink-transfer .ob-stages button[aria-pressed="false"]:hover {
+    background: #ffdbb3;
+  }
+  #ink-transfer .ob-play:hover {
+    background: var(--pen);
+  }
+  #ink-transfer .ob-replay:hover {
+    color: var(--rust);
+  }
+}
+@media (pointer: coarse) {
+  #ink-transfer .ob-stages button,
+  #ink-transfer .ob-bar button,
+  #ink-transfer .ob-bar input {
+    min-height: 44px;
+  }
+}
+@container (max-width:535px) {
+  #ink-transfer .ob-line {
+    display: block;
+    padding: 15px 17px;
+    min-height: 156px;
+  }
+  #ink-transfer h3 {
+    font-size: 21px;
+    margin-top: 4px;
+  }
+  #ink-transfer p {
+    border: 0;
+    padding-left: 0;
+    margin-top: 8px;
+    font-size: 16px;
+  }
+  #ink-transfer .ob-stages {
+    grid-template-columns: 0.8fr 1.16fr 1.18fr 1.18fr 0.78fr;
+  }
+  #ink-transfer .ob-stages button {
+    font-size: clamp(10px, 2.97cqw, 12px);
+    min-height: 44px;
+  }
+  #ink-transfer .ob-bar {
+    gap: 10px;
+    padding: 5px 10px;
+  }
+  #ink-transfer .ob-bar .ob-play {
+    width: 68px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #ink-transfer * {
+    transition: none !important;
+  }
+}

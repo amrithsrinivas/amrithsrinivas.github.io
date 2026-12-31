@@ -8,7 +8,8 @@
     <link rel="stylesheet" href="site.css" />
     <link rel="stylesheet" href="viewer.css" />
     <link rel="stylesheet" href="technical.css" />
-    <link rel="stylesheet" href="features.css" />
+    <link rel="stylesheet" href="features.css?v=engraving" />
+    <link rel="stylesheet" href="banknote.css" />
   </head>
   <body class="index" id="top">
     <div class="page">
@@ -362,6 +363,50 @@
         </a>
       </footer>
     </div>
+    <template id="transfer-template">
+      <div id="ink-transfer" aria-label="Outbounder transfer demonstration">
+        <section class="ob-note">
+          <canvas
+            width="2000"
+            height="840"
+            role="img"
+            aria-label="An engraved thread connects the sender’s bank to a family home. A line of vermilion ink passes through a deposit anchor, crosses Stellar as stablecoins, and leaves through a withdrawal anchor."
+          ></canvas>
+        </section>
+        <div class="ob-stages" role="group" aria-label="Transfer stages">
+          <button type="button" aria-pressed="true">Pay-in</button>
+          <button type="button" aria-pressed="false">Anchor APIs</button>
+          <button type="button" aria-pressed="false">Settlement</button>
+          <button type="button" aria-pressed="false">Withdrawal</button>
+          <button type="button" aria-pressed="false">Family</button>
+        </div>
+        <div class="ob-bar">
+          <button class="ob-play" type="button" aria-label="Play transfer">
+            <svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true">
+              <path d="M3 1L15 8L3 15Z" />
+            </svg>
+            <span>Play</span>
+          </button>
+          <input type="range" min="0" max="1000" step="1" value="0" aria-label="Transfer progress" />
+          <button class="ob-replay" type="button" aria-label="Replay transfer">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 20 20"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+            >
+              <path d="M2.8 2V8H8.7 M3 8A7.25 7.25 0 1 1 4 14" />
+            </svg>
+            Replay
+          </button>
+        </div>
+        <div class="ob-caption" aria-live="polite" aria-atomic="true"></div>
+      </div>
+    </template>
     <dialog class="details" aria-labelledby="head">
       <div class="toolbar">
         <small id="tag"></small>
@@ -377,7 +422,8 @@
     <script src="media/steps.js"></script>
     <script src="stage.js"></script>
     <script src="viewer.js"></script>
-    <script src="motion.js"></script>
-    <script src="stories.js"></script>
+    <script src="motion.js?v=engraving"></script>
+    <script src="banknote.js"></script>
+    <script src="stories.js?v=engraving"></script>
   </body>
 </html>
