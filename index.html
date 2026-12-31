@@ -7,11 +7,11 @@
     <link rel="icon" type="image/png" href="media/mark.png" />
     <link rel="stylesheet" href="site.css?v=github" />
     <link rel="stylesheet" href="viewer.css" />
-    <link rel="stylesheet" href="technical.css?v=loading" />
+    <link rel="stylesheet" href="technical.css?v=fleet" />
     <link rel="stylesheet" href="features.css?v=loading" />
     <link rel="stylesheet" href="banknote.css" />
     <link rel="stylesheet" href="presentation.css" />
-    <link rel="preload" as="script" href="stage.js?v=loading" />
+    <link rel="preload" as="script" href="stage.js?v=fleet" />
   </head>
   <body class="index" id="top">
     <div class="page">
@@ -70,12 +70,12 @@
             </article>
             <article class="story cars-card">
               <div class="car-slot">
-                <div class="car-pane">
+                <div class="car-pane" data-model="corvette">
                   <canvas
                     aria-label="Rotate the car. Drag in any direction or press arrow keys. Shift and drag to roll. Home resets."
                     tabindex="0"
                   ></canvas>
-                  <code class="mini-code"><span>def</span> canopy(v, u)<b>:</b><br />&nbsp; a, b, c = wind(1, u)</code>
+                  <code class="mini-code"><span>def</span> backglass(u, v)<b>:</b><br />&nbsp; a = 0.077 + 0.81 * u</code>
                   <span class="drag-label">↔ Drag to rotate</span>
                   <button class="car-expand" data-read="cars" aria-label="Open Sculta code and 3D viewer">
                     ⤢
@@ -338,8 +338,9 @@
                 <span>Founder and grant awardee</span>
               </div>
               <p>
-                Led the Go backend and anchor integrations for a four-person team awarded a grant of about
-                $40,000. The platform processed roughly 100 transfers per month.
+                I won a grant of about $40,000 from the Stellar Community Fund and hired three people to
+                build Outbounder with me. I led the Go backend and anchor integrations. We processed
+                roughly 100 transfers a month.
               </p>
             </article>
             <article>
@@ -457,10 +458,10 @@
         <div id="bodycopy"></div>
       </div>
     </dialog>
-    <script src="presentation.js"></script>
+    <script src="presentation.js?v=fleet"></script>
     <script src="viewer.js?v=repos"></script>
     <script src="motion.js?v=loading"></script>
     <script src="banknote.js"></script>
-    <script src="stories.js?v=repos"></script>
+    <script src="stories.js?v=fleet"></script>
   </body>
 </html>

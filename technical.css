@@ -24,6 +24,12 @@
 .car-pane[data-model="corvette"] {
   background: linear-gradient(135deg, #ffdfa7, #ffd9b8, #f5bb90);
 }
+.car-pane[data-model="model3"] {
+  background: linear-gradient(145deg, #e3f4fa, #a6cfe5 65%, #89aace);
+}
+.car-pane[data-model="ford"] {
+  background: linear-gradient(135deg, #faf0c9, #d7e4b7, #9bc3ae);
+}
 .car-pane::before {
   content: "";
   position: absolute;
@@ -34,12 +40,12 @@
 .car-pane.flat-car::after {
   content: "";
   position: absolute;
-  inset: 11% 7%;
-  background: url(media/porsche-side.png) center/contain no-repeat;
+  inset: 0;
+  background: var(--still) center/contain no-repeat;
   pointer-events: none;
 }
-.car-pane.flat-car[data-model="corvette"]::after {
-  background-image: url(media/corvette-front.png);
+.car-slot .car-pane.flat-car::after {
+  inset: 13% 0 5%;
 }
 .car-pane canvas {
   display: block;
@@ -198,6 +204,7 @@ body:has(.details[open]) .car-slot {
   border-block: 1px solid #b3cad83d;
 }
 .source code {
+  display: block;
   font:
     clamp(11px, 1vw, 13px) / 1.62 Plex,
     monospace;
@@ -608,5 +615,31 @@ body.reading .details {
   }
   .car-pane .mini-code {
     letter-spacing: -0.035em;
+  }
+}
+
+.details[data-story="cars"] #select button {
+  text-wrap: balance;
+  line-height: 1.2;
+}
+.details[data-story="cars"] #select button[aria-pressed="true"] {
+  background: var(--key);
+}
+@media (max-width: 520px) {
+  .details[data-story="cars"] #select:not(:empty) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .details[data-story="cars"] #select button:nth-child(even) {
+    border-right: 0;
+  }
+  .details[data-story="cars"] #select button:nth-child(-n+2) {
+    border-bottom: var(--line);
+  }
+  .source code {
+    line-height: 1.35;
+  }
+  #draw-panel #row-label {
+    font-size: 10px;
   }
 }

@@ -3,6 +3,64 @@
     modal = $(".details"),
     media = $("#frame"),
     select = $("#select");
+  const examples = [
+    {
+      id: "corvette", name: "Corvette Sting Ray", part: "Split rear window", action: "Trace glass",
+      title: "Fitting two panes around a center spine",
+      rows: 23, cols: 37,
+      code: `def backglass(u, v):
+    a = 0.077 + 0.81 * u
+    lo = start(u)
+    hi = end(u)
+    return rear(a, mix(lo, hi, v))`,
+      shape: "The Sting Ray’s rear window wraps around a narrow metal spine. I sample the curved rear body between two boundary curves. Moving <em>u</em> across the car changes where each strip of glass starts and ends.",
+      mesh: "Each pane has 37 points across and 23 rows from top to bottom. The first column sits clear of the centerline. Mirroring the pane leaves room for the spine between the two windows.",
+    },
+    {
+      id: "porsche", name: "Carrera RS", part: "Ducktail spoiler", action: "Trace spoiler",
+      title: "Sweeping the profile of a ducktail spoiler",
+      rows: 95, cols: 72,
+      code: `def wing(x, z, u):
+    lift = (0.034 * sat((1.78-x)/0.11)
+            * sat((x-1.36)/0.13))
+    tip = abs(u) ** 12
+    return (
+        x - 0.068*u*u - 0.014*tip,
+        0.448*u,
+        z + lift - 0.031*u*u - 0.032*tip,
+    )`,
+      shape: "The Carrera’s ducktail rises out of the engine lid. I start with its side profile and sweep it across the car. The quadratic terms round the panel gently. The twelfth power pulls the outer corners down and forward without flattening the center.",
+      mesh: "I follow the profile through 95 rows, including the lip where it folds back on itself. Each row spans 72 points from one side of the spoiler to the other.",
+    },
+    {
+      id: "model3", name: "Tesla Model 3", part: "Hood creases", action: "Trace hood",
+      title: "Drawing two creases into the hood",
+      rows: 76, cols: 81,
+      code: `def crease(t, u):
+    ridge = 0.49 + 0.427 * t
+    offset = u - ridge
+    rise = 19 * bump(offset, 0.062)
+    dip = 9 * bump(offset + 0.09, 0.09)
+    return sin(t * pi) * (rise - dip)`,
+      shape: "A narrow ridge runs from the nose of the Model 3 toward the windshield. This part of the hood function adds a raised strip and a shallow dip beside it. The sine term fades both into the surrounding metal at each end.",
+      mesh: "I add that height offset to 81 points across one half of the hood. Over 76 rows, the ridge moves outward toward the fender. Reflecting the surface across the centerline produces the matching crease.",
+    },
+    {
+      id: "ford", name: "Ford Model T", part: "Front fenders", action: "Trace fenders",
+      title: "Rolling a fender over the front wheel",
+      rows: 89, cols: 19,
+      code: `def fender(x, z, u, v, w, d, end, s):
+    k = min(1, max(0, (z - 400) / 150))
+    y0 = 578 - 98 * (1 - k)
+    return (
+        x - v * d * k + u * end,
+        s * (y0 + (844 - y0) * w),
+        z + u * d * k + v * end,
+    )`,
+      shape: "The Model T’s front fender curves over the tire, then flattens into the running board. I move a rolled cross section along the wheel arch. The local tangent <em>(u, v)</em> keeps that section perpendicular to the path as it bends.",
+      mesh: "Each fender follows 89 rows along the arch. I space the 19 points in each row more closely at the edges to capture the rolled lip. As the fender approaches the running board, <em>k</em> reduces the depth of the roll.",
+    },
+  ];
   const article = {
     steps: [
       "Steps / Rust · Bevy · WebAssembly",
@@ -36,7 +94,7 @@
       "Generating a body panel from a surface function",
       [],
       "",
-      [["Carrera RS"], ["Corvette Sting Ray"]],
+      examples.map(({ name }) => [name]),
     ],
     markets: [
       "Chofer-5 / Python · Parquet · XGBoost",
@@ -65,7 +123,7 @@
     pane = $(".car-pane"),
     canvas = pane.querySelector("canvas");
   let car,
-    carId = "porsche",
+    carId = null,
     drawing = 0,
     run = 0,
     current = "",
@@ -73,16 +131,17 @@
     views = [],
     generation = 0;
   window.carParts = {};
-  async function loadCar(id) {
+  async function loadCar({ id, name }) {
     const request = ++generation;
     const changed = id !== carId || !pane.classList.contains("built");
     pane.dataset.model = id;
+    pane.style.setProperty("--still", `url(media/${id}.webp)`);
     if (!changed && !pane.hasAttribute("aria-busy")) {
       car.draw();
       return true;
     }
     canvas.inert = true;
-    const name = id === "porsche" ? "Carrera RS" : "Corvette";
+    pane.classList.remove("flat-car");
     const finish = Presentation.loading(pane, "car", name);
     try {
       if (!window.WebGL2RenderingContext) throw new Error("WebGL 2 unavailable");
@@ -113,39 +172,29 @@
       return false;
     }
   }
-  loadCar("porsche");
-  const roofCode = [
-    `def canopy(v, u):
-    a, b, c = wind(1, u)
-    d, e, f = rear(1, u)
-    k = (1 - v) * a + v * d
-    t = (1 - v) * b + v * e
-    h = (1 - v) * c + v * f
-    y = t - 0.026 * u * v * (1 - v) * 4
-    z = h + (0.051 + 0.011 * v) * sin(pi * v) ** 0.72
-    return k, y, z`,
-    `def roof(u, v):
-    return (
-        mix(482 + 23 * u * u, 636 - 8 * u * u, v),
-        u * mix(111, 112, v),
-        mix(231 - 6 * u * u, 236 - 9 * u * u, v)
-        + 6 * sin(v * pi)
-        + 4 * sf(v / 0.12) * sf((1 - v) / 0.91),
-    )`,
-  ];
+  loadCar(examples[0]);
   function drawCar(i) {
-    const id = i ? "corvette" : "porsche",
-      rows = i ? 35 : 92,
-      cols = i ? 62 : 73;
-    media.innerHTML = `<div class="studio-pair"><div class="car-area"></div><div class="source"><small>${id}.py &nbsp;/&nbsp; Roof</small><pre><code></code></pre><div id="draw-panel"><button type="button" id="trace">Trace roof</button><button id="resetcar">Reset view</button><label for="rows" id="row-label">${cols} × ${rows} samples</label><input id="rows" type="range" value="${rows}" min="1" max="${rows}" aria-label="Roof grid rows"></div></div></div>`;
+    const example = examples[i];
+    const { id, part, rows, cols, code, action, shape, mesh } = example;
+    $("#head").textContent = example.title;
+    media.innerHTML = `<div class="studio-pair">
+      <div class="car-area"></div>
+      <div class="source">
+        <small>${id}.py &nbsp;/&nbsp; ${part}</small>
+        <pre><code></code></pre>
+        <div id="draw-panel">
+          <button type="button" id="trace">${action}</button>
+          <button id="resetcar">Reset view</button>
+          <label for="rows" id="row-label">${cols} × ${rows} samples</label>
+          <input id="rows" type="range" value="${rows}" min="1" max="${rows}" aria-label="${part} grid rows">
+        </div>
+      </div>
+    </div>`;
     media.querySelector(".car-area").append(pane);
-    media.querySelector("code:not(.mini-code)").innerHTML = roofCode[i].replace(
-      /\b(def|return|[0-9]+(?:\.[0-9]+)?|canopy|roof|wind|rear|mix|sf|sin)\b/g,
+    media.querySelector(".source code").innerHTML = code.replace(
+      /\b(def|return|[0-9]+(?:\.[0-9]+)?|[a-z]+(?=\())\b/g,
       (t) => `<span class="${["def", "return"].includes(t) ? "key" : isNaN(+t) ? "fun" : "num"}">${t}</span>`,
     );
-    pane.querySelector(".mini-code").innerHTML = i
-      ? "<span>def</span> roof(u, v):<br>&nbsp; return ("
-      : "<span>def</span> canopy(v, u):<br>&nbsp; a, b, c = wind(1, u)";
     const trace = $("#trace"),
       reset = $("#resetcar"),
       range = $("#rows"),
@@ -154,23 +203,24 @@
       const n = Number(range.value);
       car?.trace(n);
       label.textContent = `${n} / ${rows} rows`;
-      trace.textContent = "Restore paint";
+      trace.textContent = "Restore finish";
     }
     function restore() {
       cancelAnimationFrame(drawing);
       car?.trace(-1);
       range.value = rows;
       label.textContent = `${cols} × ${rows} samples`;
-      trace.textContent = "Trace roof";
+      trace.textContent = action;
     }
     range.oninput = () => {
       cancelAnimationFrame(drawing);
-      if (trace.textContent === "Trace roof") car?.reset(true);
+      if (trace.textContent === action) car?.reset(true);
       update();
     };
     trace.onclick = () => {
-      if (trace.textContent === "Restore paint") {
+      if (trace.textContent === "Restore finish") {
         restore();
+        car?.reset();
         return;
       }
       car?.reset(true);
@@ -191,14 +241,17 @@
       car?.reset();
     };
     for (const el of [trace, reset, range]) el.disabled = true;
-    loadCar(id).then((ready) => {
-      if (ready && current === "cars" && selected === i) {
-        for (const el of [trace, reset, range]) el.disabled = false;
-        restore();
+    loadCar(example).then((ready) => {
+      if (current !== "cars" || !trace.isConnected) return;
+      if (!ready) {
+        $("#bodycopy small").textContent = "Adapted from the Sculta Studio generator · Static preview";
+        return;
       }
+      for (const el of [trace, reset, range]) el.disabled = false;
+      restore();
     });
-    $("#bodycopy").innerHTML =
-      `<p>${i ? "The Corvette generator samples the roof across 62 points and 35 rows. The first two coordinates set the panel’s footprint. The third combines a height profile with a sinusoidal rise along its length." : "The Carrera generator interpolates between the windshield and rear window. A sine term raises the roof between them. The generator samples that surface at 73 points across and 92 rows along the car."}</p><p>The Python generator emits a Sculta sheet from the 3D coordinates. The browser displays its exported mesh. Select <em>Trace roof</em> to draw the original sampling grid one row at a time.</p><small>Sculta Studio example generator · Drag to orbit, Shift-drag to roll, scroll or pinch to zoom.</small>`;
+    $("#bodycopy").innerHTML = `<p>${shape}</p><p>${mesh}</p>
+      <small>Adapted from the Sculta Studio generator · Drag to orbit, Shift-drag to roll, scroll or pinch to zoom.</small>`;
   }
   let exhibit = null;
   const chapter = {
@@ -228,10 +281,7 @@
       "stdout",
       "stderr",
       "SQLite",
-      "73 points",
-      "92 rows",
-      "62 points",
-      "35 rows",
+      ...examples.flatMap(({ cols, rows }) => [cols + " points", rows + " rows"]),
       "703 ms",
       "fixed-time replay",
       "event time",
@@ -403,7 +453,7 @@
     if (id === "funds") exhibit = Exhibits.transfer(media);
     else if (id === "steps") exhibit = Exhibits.gears(media, explainSteps);
     else if (id === "markets") timing();
-    else switchTo(id === "cars" && carId === "corvette" ? 1 : 0);
+    else switchTo(0);
     modal.scrollTop = 0;
   }
   const ids = { funds: "outbounder", cars: "sculta", markets: "chofer-5", rover: "rover", steps: "steps" };
@@ -443,9 +493,9 @@
       slot.append(pane);
       if (car && pane.classList.contains("built")) {
         car.trace(-1);
-        car.reset();
-        car.draw();
+        car.reset(false, false);
       }
+      if (pane.dataset.model !== examples[0].id) loadCar(examples[0]);
     }
     current = "";
     modal.querySelector(".repo")?.remove();
